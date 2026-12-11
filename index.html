@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0e1530">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Block Blast</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <button class="icon" id="btnSettings" aria-label="Settings">⚙</button>
+    <h1>BLOCK BLAST</h1>
+    <div class="chip"><small>Best</small><b id="best">0</b></div>
+  </header>
+
+  <section class="hud">
+    <div class="score"><small>Score <span id="goal"></span></small><b id="score">0</b></div>
+    <div class="lvl"><small>Level</small><b id="lvl">1</b></div>
+    <div class="combo"><small>Combo</small><b id="combo">x0</b><span id="comboPts">+0 pts</span></div>
+  </section>
+
+  <div class="board-wrap">
+    <div class="board" id="board" aria-label="Game board"></div>
+    <div class="pop" id="pop"></div>
+  </div>
+
+  <section class="tray" id="tray">
+    <div class="slot"></div><div class="slot"></div><div class="slot"></div>
+  </section>
+
+  <footer class="bar">
+    <button class="btn" id="btnUndo">↶<small>Undo</small><i class="badge" id="undoN">2</i></button>
+    <button class="btn" id="btnBomb">💣<small>Bomb</small><i class="badge" id="bombN">1</i></button>
+    <button class="btn" id="btnPause">❚❚<small>Pause</small></button>
+    <button class="btn" id="btnRestart">↻<small>Restart</small></button>
+    <button class="btn" id="btnSound">🔊<small>Sound</small></button>
+  </footer>
+</main>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" id="m-settings">
+    <h2>Settings</h2>
+    <button class="row" id="setSound"></button>
+    <button class="row" id="setTheme"></button>
+    <button class="row" data-open="m-help">How to play</button>
+    <p class="muted" id="stats"></p>
+    <button class="btn primary" data-close>Done</button>
+  </div>
+  <div class="modal" id="m-help">
+    <h2>How to play</h2>
+    <ul>
+      <li>Drag a piece onto the 8×8 board, or tap a piece and then tap the board.</li>
+      <li>Fill a full row or column to clear it. Lines that will clear glow while you drag.</li>
+      <li>Clear lines on back-to-back turns for combos. Empty the whole board for +100.</li>
+      <li>↶ Undo takes back your last move. 💣 Bomb clears a 3×3 area. Clear 3+ lines at once to earn another bomb.</li>
+      <li>The game ends when none of the 3 pieces fit.</li>
+    </ul>
+    <button class="btn primary" data-close>Got it</button>
+  </div>
+  <div class="modal" id="m-confirm">
+    <h2>Restart game?</h2>
+    <p class="muted">Your current score will be lost. Your best score is kept.</p>
+    <div class="two"><button class="btn" data-close>Cancel</button><button class="btn primary" id="confirmYes">Restart</button></div>
+  </div>
+  <div class="modal" id="m-pause">
+    <h2>Paused</h2>
+    <button class="btn primary" id="resume">Resume</button>
+  </div>
+  <div class="modal over" id="m-over">
+    <h2>GAME OVER</h2>
+    <div class="final"><small>Final score</small><b id="finalScore">0</b></div>
+    <p class="muted" id="finalBest"></p>
+    <button class="btn primary" id="revive">▶ Watch ad to continue</button>
+    <button class="btn" id="again">Restart Game</button>
+  </div>
+  <div class="modal" id="m-daily">
+    <h2>Daily reward 🎁</h2>
+    <div class="final"><small>Login streak</small><b><span id="streakN">1</span> 🔥</b></div>
+    <p class="muted">+1 Undo and +1 Bomb added to today's game. Come back tomorrow to keep your streak!</p>
+    <button class="btn primary" data-close>Claim</button>
+  </div>
+  <div class="modal" id="m-ad">
+    <h2>Sponsored</h2>
+    <p class="muted">Demo ad: your reward arrives in <b id="adT">3</b>s</p>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
